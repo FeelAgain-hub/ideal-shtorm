@@ -1,0 +1,6 @@
+{
+  "name": "NBU Sandbox Dashboard",
+  "description": "Strategic dashboard for NBU showing the 'Ideal Storm' synthesis with crisis and future state toggles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

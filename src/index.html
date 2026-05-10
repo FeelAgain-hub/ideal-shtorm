@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Google AI Studio Angular App</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      try {
+        var fetchDesc = Object.getOwnPropertyDescriptor(window, 'fetch');
+        if (fetchDesc && fetchDesc.get && !fetchDesc.set) {
+          var originalFetch = fetchDesc.get.call(window);
+          Object.defineProperty(window, 'fetch', {
+            get: function() { return originalFetch; },
+            set: function(v) { /* Ignore fetch re-assignment */ },
+            configurable: true
+          });
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

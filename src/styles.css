@@ -1,0 +1,37 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #111111;
+  --surface: #1E1E1E;
+  --surface-hover: #2A2A2A;
+  --ink: #FFFFFF;
+  --ink-muted: #A0A0A0;
+  --line: #333333;
+  --accent: #2563EB; /* Blue for 'To-be' state */
+  --crisis: #DC2626; /* Red for 'As-is' state */
+}
+
+@keyframes flow-left {
+  0% { transform: translateX(100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(-100%); opacity: 0; }
+}
+
+@utility animate-flow-left {
+  animation: flow-left 4s linear infinite;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}

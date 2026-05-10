@@ -1,0 +1,423 @@
+<main class="min-h-screen p-6 md:p-12 max-w-7xl mx-auto flex flex-col gap-12">
+  <header class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[var(--line)] pb-6 lg:pb-8">
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-3">
+        <div class="h-3 w-3 rounded-full" [class]="isCrisis() ? 'bg-[var(--crisis)] animate-pulse' : 'bg-[var(--accent)]'"></div>
+        <h1 class="text-xs font-mono uppercase tracking-widest text-[var(--ink-muted)]">NBU Sandbox Architecture</h1>
+      </div>
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight">"Ideal Storm" Synthesis</h2>
+    </div>
+
+    <div class="flex items-center bg-[var(--surface)] p-1.5 rounded-full border border-[var(--line)]">
+      <button 
+        (click)="setMode('crisis')"
+        class="px-6 py-2 rounded-full text-sm font-semibold transition-all"
+        [class]="isCrisis() ? 'bg-[var(--crisis)] text-white shadow-md' : 'text-[var(--ink-muted)] hover:text-white'">
+        State: As-is (Crisis)
+      </button>
+      <button 
+        (click)="setMode('tobe')"
+        class="px-6 py-2 rounded-full text-sm font-semibold transition-all"
+        [class]="!isCrisis() ? 'bg-[var(--accent)] text-white shadow-md' : 'text-[var(--ink-muted)] hover:text-white'">
+        State: To-be (FEEL Again Bridge)
+      </button>
+    </div>
+  </header>
+
+  <!-- Baseline Metrics -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="p-6 bg-[var(--surface)] border border-[var(--line)] rounded-2xl flex flex-col gap-2 relative overflow-hidden group">
+      @if (isCrisis()) {
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--crisis)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      } @else {
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      }
+      <span class="text-xs font-mono uppercase text-[var(--ink-muted)]">Point Zero (2013)</span>
+      <div class="text-3xl font-light">$183B <span class="text-lg text-[var(--ink-muted)]">GDP</span></div>
+    </div>
+    
+    <div class="p-6 bg-[var(--surface)] border border-[var(--line)] rounded-2xl flex flex-col gap-2 relative overflow-hidden group">
+      @if (isCrisis()) {
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--crisis)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      } @else {
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      }
+      <span class="text-xs font-mono uppercase text-[var(--ink-muted)]">Initial Budget</span>
+      <div class="text-3xl font-light">89% <span class="text-sm font-mono uppercase text-[var(--ink-muted)] ml-2">on "walls"</span></div>
+    </div>
+
+    @if (isCrisis()) {
+      <div class="p-6 bg-[var(--surface)] border border-[var(--crisis)]/50 rounded-2xl flex flex-col gap-2 relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--crisis)]/20 to-transparent opacity-50"></div>
+        <span class="text-xs font-mono uppercase text-[var(--crisis)] flex items-center justify-between">The Crisis (2026) <mat-icon class="text-sm">warning</mat-icon></span>
+        <div class="text-3xl font-light">9.6M <span class="text-sm font-mono uppercase text-white/70 ml-2">in need</span></div>
+      </div>
+      
+      <div class="p-6 bg-[var(--surface)] border border-[var(--crisis)]/50 rounded-2xl flex flex-col gap-2 relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--crisis)]/20 to-transparent opacity-50"></div>
+        <span class="text-xs font-mono uppercase text-[var(--crisis)] flex items-center justify-between">Treatment Gap <mat-icon class="text-sm">trending_down</mat-icon></span>
+        <div class="text-3xl font-light">70% <span class="text-sm font-mono uppercase text-white/70 ml-2">Shadow mrkt $1.5B</span></div>
+      </div>
+    } @else {
+      <div class="p-6 bg-[var(--surface)] border border-[var(--accent)]/50 rounded-2xl flex flex-col gap-2 relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/20 to-transparent opacity-50"></div>
+        <span class="text-xs font-mono uppercase text-[var(--accent)] flex items-center justify-between">Bridge Target (2026+) <mat-icon class="text-sm">verified</mat-icon></span>
+        <div class="text-3xl font-light">100% <span class="text-sm font-mono uppercase text-white/70 ml-2">needs met</span></div>
+      </div>
+      
+      <div class="p-6 bg-[var(--surface)] border border-[var(--accent)]/50 rounded-2xl flex flex-col gap-2 relative overflow-hidden group">
+        <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/20 to-transparent opacity-50"></div>
+        <span class="text-xs font-mono uppercase text-[var(--accent)] flex items-center justify-between">Market Recovery <mat-icon class="text-sm">trending_up</mat-icon></span>
+        <div class="text-3xl font-light">Legal <span class="text-sm font-mono uppercase text-white/70 ml-2">Market stabilized</span></div>
+      </div>
+    }
+  </section>
+
+  <!-- The 6 Blocks -->
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 flex-1">
+    @for (block of blocks(); track block.id) {
+      <div class="flex flex-col border border-[var(--line)] rounded-2xl bg-[var(--surface)] overflow-hidden transition-all duration-300 hover:border-gray-500 hover:shadow-lg hover:shadow-black/50 group">
+        <div class="p-6 flex flex-col gap-4 border-b border-[var(--line)] bg-[var(--surface-hover)]">
+          <div class="flex justify-between items-start">
+            <h3 class="text-xl font-semibold">{{block.title}}</h3>
+            <span class="font-mono text-sm px-3 py-1 rounded bg-black/50 font-bold border border-[var(--line)]"
+                  [class.text-red-400]="isCrisis() && block.crisisValue.includes('-') || block.crisisValue === '$0'"
+                  [class.text-green-400]="!isCrisis() && block.toBeValue !== '$0'">
+              {{ isCrisis() ? block.crisisValue : block.toBeValue }}
+            </span>
+          </div>
+          <p class="text-sm text-[var(--ink-muted)] line-clamp-3 min-h-[4rem]">
+            {{ isCrisis() ? block.crisisDesc : block.toBeDesc }}
+          </p>
+        </div>
+        <div class="p-4 flex justify-between items-center bg-black/20">
+          <div class="flex-1">
+            @if (block.id === 'fintech' && isCrisis()) {
+              <div class="text-xs font-mono text-red-400 flex items-center gap-1.5 p-2 bg-red-950/30 rounded border border-red-900/50">
+                <mat-icon class="text-[16px] h-4 w-4">lock</mat-icon>
+                <span>WB Resources Frozen</span>
+              </div>
+            }
+          </div>
+          <button (click)="openDetailModal(block)" class="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-white/60 hover:text-white transition-colors group/btn">
+            Деталізація
+            <mat-icon class="text-[18px] h-[18px] w-[18px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Vision & Architectural Synthesis -->
+  <section class="mt-12 flex flex-col gap-12 border-t border-[var(--line)] pt-12 pb-8">
+    <div class="flex flex-col gap-6">
+      <div class="flex items-center gap-3">
+        <mat-icon class="text-[var(--accent)]">architecture</mat-icon>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Ecosystem Architecture</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start mt-4">
+        <figure class="border-l-4 border-[var(--accent)] pl-6 py-2">
+          <blockquote class="text-xl lg:text-2xl font-serif text-gray-200 leading-relaxed italic">
+            "Imagine a system where a beneficiary has free choice of a vetted psychologist; where a psychologist receives decent payment while emerging from the 'shadow'; and where a donor effectively invests in the nation’s mental health with full transparency."
+          </blockquote>
+        </figure>
+        
+        <div class="flex flex-col gap-4 text-sm lg:text-base text-[var(--ink-muted)] leading-relaxed">
+          <p>
+            <strong class="text-white">FEEL Again</strong> is more than a digital-ready programme. It engages the vast potential of local distribution within a unified standard to enable an effective response with the necessary speed and control. It turns a humanitarian challenge into an opportunity for labour market sector development. The results can be extrapolated to other modalities and territories.
+          </p>
+          <p>
+            Where psychological recovery is the prerequisite for all other recovery — economic, social, cultural — FEEL Again builds the bridge from healing to mental health heavy industry, integrating global standards with local experience.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW Architectural Map block -->
+    <div class="relative w-full bg-[var(--surface-hover)] border border-[var(--line)] rounded-3xl overflow-hidden mt-2 transition-all duration-300" [style.height.px]="bridgeHeight()">
+      <div #bridgeContent class="w-full relative transition-transform duration-300 origin-top-left flex justify-center" 
+           [style.transform]="'scale(' + bridgeScale() + ')'" [style.width.px]="1000">
+        <div class="w-full p-6 lg:p-12 flex flex-row items-stretch justify-between gap-8 h-full relative z-10 pb-6">
+
+        <!-- LEFT: Systemic / Macro -->
+        <button (click)="isGdpModalOpen.set(true)" class="w-1/5 flex flex-col justify-center items-center text-center p-8 bg-[var(--surface)] border-2 border-emerald-500/30 rounded-2xl shadow-lg relative group transition-all hover:border-emerald-400 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500">
+           <!-- Sync arrow line for desktop to bridge pointing left -->
+           <div class="absolute right-[-2rem] top-1/2 w-8 h-1 flex items-center z-0">
+             <div class="h-1 bg-emerald-500/50 flex-1"></div>
+             <div class="w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-8 border-r-emerald-500/50 rotate-180"></div>
+           </div>
+           <div class="h-16 w-16 rounded-full bg-emerald-900/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform relative z-10">
+              <mat-icon class="text-3xl text-emerald-400">trending_up</mat-icon>
+           </div>
+           <h3 class="font-bold text-lg mb-2 text-white relative z-10">MHER Index &<br/>GDP Impact</h3>
+           <p class="text-xs text-[var(--ink-muted)] font-mono uppercase mt-2 relative z-10">Macroeconomic Recovery & National Outcomes</p>
+        </button>
+
+        <!-- CENTER: The Tech Bridge Ecosystem -->
+        <div class="w-full xl:w-3/5 flex flex-col relative py-4 justify-center relative z-20">
+          
+          <!-- Top Row (Global/State) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-8 relative z-20">
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)]">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">public</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">Humanitarian<br/>Budgets</span>
+             </div>
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)]">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">fact_check</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">Global<br/>Standards</span>
+             </div>
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)] relative group/sys">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">account_balance</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">State Clinical<br/>System (eHealth)</span>
+               <div class="absolute -bottom-8 bg-[var(--surface-hover)] border border-[var(--line)] px-2 py-1 rounded text-[10px] hidden group-hover/sys:block whitespace-nowrap z-50 text-blue-200 shadow-xl">
+                 Connects data with:<br/>Activity Info, KoboToolbox, etc.
+               </div>
+               <div class="mt-2 text-[9px] text-blue-300/70 leading-tight">
+                 Integration with 6+ Humanitarian Sys.
+               </div>
+             </div>
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)]">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">analytics</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">Verified Services<br/>Data</span>
+             </div>
+          </div>
+
+          <!-- THE BRIDGE -->
+          <div class="relative bg-gradient-to-r from-emerald-600 via-[var(--accent)] to-cyan-600 rounded-2xl p-6 lg:p-10 shadow-[0_0_50px_rgba(37,99,235,0.2)] flex flex-col items-center justify-center text-center z-30 overflow-hidden border border-blue-400/50">
+             <!-- Bridge Overlay effect -->
+             <div class="absolute inset-0 bg-white/5 mix-blend-overlay"></div>
+             <!-- Vertical sync arrows inside bridge -->
+             <div class="absolute top-2 left-1/2 -translate-x-1/2 w-full flex justify-around px-8 lg:px-12 opacity-40">
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+             </div>
+             <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-full flex justify-around px-8 lg:px-12 opacity-40">
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+               <mat-icon class="text-white text-xs">sync_alt</mat-icon>
+             </div>
+
+             <!-- Horizontal flow indicators right-to-left -->
+             <div class="absolute top-1/2 left-0 w-full flex justify-between px-4 lg:px-6 opacity-30 -translate-y-1/2">
+               <mat-icon class="text-white text-lg">west</mat-icon>
+               <mat-icon class="text-white text-lg">west</mat-icon>
+               <mat-icon class="text-white text-lg">west</mat-icon>
+             </div>
+
+             <div class="relative z-10 flex flex-col items-center gap-2">
+               <h2 class="text-2xl lg:text-4xl font-black text-white uppercase tracking-widest drop-shadow-md">
+                 FEEL Again Tech. Bridge
+               </h2>
+               <div class="h-0.5 w-2/3 bg-white/30 my-2 rounded-full"></div>
+               <p class="text-sm md:text-base font-serif font-medium text-blue-50 max-w-lg mt-1 drop-shadow-sm">
+                 From healing to mental health heavy industry
+               </p>
+               <p class="text-xs md:text-[13px] font-mono text-blue-200 uppercase tracking-widest mt-1 opacity-90">
+                 — the core of social reintegration & economic recovery
+               </p>
+             </div>
+          </div>
+
+          <!-- CONNECTING VERTICAL LINES Behind bridge -->
+          <div class="absolute top-[20%] bottom-[20%] left-0 right-0 flex justify-around px-8 lg:px-12 pointer-events-none z-10">
+              <div class="w-px bg-transparent border-r-2 border-dashed border-gray-500/50"></div>
+              <div class="w-px bg-transparent border-r-2 border-dashed border-gray-500/50"></div>
+              <div class="w-px bg-transparent border-r-2 border-dashed border-gray-500/50"></div>
+              <div class="w-px bg-transparent border-r-2 border-dashed border-gray-500/50"></div>
+          </div>
+
+          <!-- Horizontal Connectors (Left to Right through bridge) -->
+          <div class="hidden xl:flex absolute top-[50%] left-[-2rem] right-[-2rem] flex-col justify-center items-center z-10 -translate-y-1/2 pointer-events-none opacity-40 gap-1.5 overflow-hidden">
+             <div class="w-full h-px border-t-2 border-dashed border-white shadow-lg relative">
+                 <div class="absolute top-[-4px] w-2 h-2 bg-emerald-400 rounded-full animate-flow-left"></div>
+             </div>
+             <div class="w-full h-px border-t-2 border-dashed border-white shadow-lg relative">
+                 <div class="absolute top-[-4px] w-2 h-2 bg-emerald-400 rounded-full animate-flow-left" style="animation-delay: 2s;"></div>
+             </div>
+          </div>
+
+          <!-- Bottom Row (Local/Grassroots) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mt-8 relative z-20">
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)]">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">diversity_1</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">Community<br/>Resources</span>
+             </div>
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)]">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">map</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">Local<br/>Experience</span>
+             </div>
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)]">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">visibility_off</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">Private Practice<br/>(Shadow)</span>
+             </div>
+             <div class="flex flex-col items-center text-center bg-[var(--bg)] border border-[var(--line)] rounded-xl p-4 shadow-sm transition-all hover:border-[var(--ink-muted)]">
+               <mat-icon class="text-[var(--ink-muted)] mb-2 text-sm">data_usage</mat-icon>
+               <span class="text-xs font-bold text-white uppercase">Data on Provided<br/>Services</span>
+             </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Micro / Individual -->
+        <div class="w-full xl:w-1/5 flex flex-col justify-center items-center text-center p-8 bg-[var(--surface)] border-2 border-cyan-500/30 rounded-2xl shadow-lg relative group transition-all hover:border-cyan-400">
+           <!-- Sync arrow line for desktop to bridge pointing left -->
+           <div class="hidden xl:flex absolute left-[-2rem] top-1/2 w-8 h-1 items-center z-0">
+             <div class="w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-8 border-r-cyan-500/50 rotate-180"></div>
+             <div class="h-1 bg-cyan-500/50 flex-1"></div>
+           </div>
+           <div class="h-16 w-16 rounded-full bg-cyan-900/30 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform relative z-10">
+              <mat-icon class="text-3xl text-cyan-400">person</mat-icon>
+           </div>
+           <h3 class="font-bold text-lg mb-2 text-white relative z-10">Beneficiary / Patient / Client</h3>
+           <p class="text-xs text-[var(--ink-muted)] font-mono uppercase mt-2 relative z-10">Starting out: Seamless access, free choice & localized support</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<!-- GDP Correlation Modal -->
+@if (isGdpModalOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" (click)="isGdpModalOpen.set(false)" (keyup.enter)="isGdpModalOpen.set(false)" tabindex="0" role="button" aria-label="Close modal"></div>
+    <div class="relative w-full max-w-5xl bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded-2xl shadow-2xl flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex justify-between items-center p-6 border-b border-[var(--line)]">
+        <div class="flex items-center gap-3">
+          <mat-icon class="text-emerald-500">show_chart</mat-icon>
+          <h3 class="text-xl md:text-2xl font-bold tracking-tight text-white">Macroeconomic Impact & War Trauma</h3>
+        </div>
+        <button (click)="isGdpModalOpen.set(false)" class="p-2 hover:bg-white/10 rounded-full transition-colors">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto custom-scrollbar flex-1 relative flex flex-col gap-8">
+        
+        <div class="text-[var(--ink-muted)] max-w-4xl font-serif text-sm md:text-base leading-relaxed bg-[var(--surface-hover)] p-5 border border-[var(--line)] rounded-xl relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500 rounded-l-xl"></div>
+          Tracking the GDP over the years highlights a direct correlation with national trauma levels resulting from the ongoing war. While causation is complex, evident drops in productivity and workforce capability followed major escalations in 2014 and 2022. 
+          <br/><br/>
+          <strong class="text-white">Calculated GDP Erosion:</strong> Modeling a 3% baseline pre-war growth trajectory since Point Zero (2014), the cumulative difference between potential and real GDP approaches <strong class="text-emerald-400">~$720B USD</strong> in lost economic potential. FEEL Again targets this exact intersection mapping healing to economic stability.
+        </div>
+
+        <div class="bg-[var(--bg)] border border-[var(--line)] rounded-2xl p-6 lg:p-10 shadow-inner overflow-hidden relative">
+            <div class="flex flex-col md:flex-row justify-between mb-8 gap-4">
+               <div class="flex gap-6 items-center">
+                 <div class="flex items-center gap-2">
+                   <span class="w-4 h-1 bg-emerald-500 rounded-full inline-block"></span>
+                   <span class="text-sm font-mono text-[var(--ink-muted)] uppercase tracking-wider text-emerald-100">GDP (Billions USD)</span>
+                 </div>
+                 <div class="flex items-center gap-2">
+                   <span class="w-4 h-1 bg-[var(--crisis)] rounded-full inline-block"></span>
+                   <span class="text-sm font-mono text-[var(--ink-muted)] uppercase tracking-wider text-red-200">Trauma Index Level</span>
+                 </div>
+               </div>
+            </div>
+
+            <!-- Ensure relative wrapper with minimum height to support viewBox aspect ratio mapping or just absolute positioning overlay -->
+            <div class="relative w-full h-[320px] md:h-[400px]">
+              <!-- Y-Axis Labels -->
+              <div class="absolute left-0 top-10 bottom-8 w-12 flex flex-col justify-between text-[10px] sm:text-xs text-[var(--ink-muted)] font-mono">
+                 <span>220B</span>
+                 <span>165B</span>
+                 <span>110B</span>
+                 <span>55B</span>
+                 <span>0</span>
+              </div>
+
+              <!-- The Chart Area -->
+              <div class="absolute left-14 right-4 lg:right-12 top-[50px] bottom-8 border-l border-b border-[var(--line)] overflow-visible">
+                 <!-- Horizontal grid lines -->
+                 <div class="absolute w-full h-px bg-[var(--line)] top-1/4 pointer-events-none"></div>
+                 <div class="absolute w-full h-px bg-[var(--line)] top-1/2 pointer-events-none"></div>
+                 <div class="absolute w-full h-px bg-[var(--line)] top-3/4 pointer-events-none"></div>
+
+                 <!-- Overlaying svg using absolutely matched dimensions. No preserveAspectRatio to stretch naturally? Or use 800x300 constant aspect?
+                      Using viewBox="0 0 800 300" preserves proportions, allowing lines and shapes to stretch or center correctly -->
+                 <svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 800 300">
+                   <!-- Trajectory Paths -->
+                   <path [attr.d]="gdpPath()" fill="none" class="stroke-emerald-500" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                   <path [attr.d]="traumaPath()" fill="none" class="stroke-[var(--crisis)]" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                   
+                   <!-- Data Points & Tooltips -->
+                   @for (d of gdpData(); track d.year; let i = $index) {
+                      <!-- GDP Points -->
+                      <circle 
+                        [attr.cx]="(i / (gdpData().length - 1)) * 800" 
+                        [attr.cy]="300 - ((d.gdp / 220) * 300)" 
+                        r="6" 
+                        class="fill-[var(--bg)] stroke-emerald-500 stroke-[3]" />
+                      
+                      <!-- Trauma Points -->
+                      <circle 
+                        [attr.cx]="(i / (gdpData().length - 1)) * 800" 
+                        [attr.cy]="300 - ((d.trauma / 100) * 300)" 
+                        r="6" 
+                        class="fill-[var(--bg)] stroke-[var(--crisis)] stroke-[3]" />
+
+                      <!-- Events / Labels -->
+                      @if (d.event) {
+                        <g [attr.transform]="'translate(' + ((i / (gdpData().length - 1)) * 800) + ', -24)'">
+                          <rect x="-60" y="-12" width="120" height="24" class="fill-white/10" rx="4" />
+                          <text x="0" y="4" text-anchor="middle" class="fill-white text-[10px] md:text-[12px] font-mono tracking-widest">{{ d.event }}</text>
+                          <line x1="0" y1="12" x2="0" y2="300" class="stroke-white/20 stroke-[1] stroke-dasharray-[4,4]" />
+                        </g>
+                      }
+                   }
+                 </svg>
+              </div>
+
+              <!-- X-Axis Labels -->
+              <div class="absolute left-14 right-4 lg:right-12 bottom-0 h-8 flex justify-between items-end text-[10px] sm:text-xs text-[var(--ink-muted)] font-mono pointer-events-none">
+                 @for (d of gdpData(); track d.year) {
+                   <span class="w-12 text-center -ml-6">{{ d.year }}</span>
+                 }
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+@if (activeModalBlock()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" (click)="closeModal()" (keyup.enter)="closeModal()" tabindex="0" role="button" aria-label="Close modal"></div>
+    <div class="relative w-full max-w-3xl bg-[var(--surface)] border border-[var(--line)] rounded-2xl shadow-2xl flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex justify-between items-center p-6 border-b border-[var(--line)]">
+        <h3 class="text-2xl font-bold">{{ activeModalBlock()?.title }} Archive Audit v2.1</h3>
+        <button (click)="closeModal()" class="text-[var(--ink-muted)] hover:text-white p-2 rounded-full hover:bg-[var(--line)] transition-colors">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1 custom-scrollbar">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+           <div class="flex flex-col gap-4">
+             <h4 class="text-xs font-mono uppercase tracking-widest text-[var(--ink-muted)]">Point Zero (2013)</h4>
+             <p class="text-sm text-gray-300 leading-relaxed font-serif">{{ activeModalBlock()?.l2PointZero }}</p>
+           </div>
+           <div class="flex flex-col gap-4">
+             <h4 class="text-xs font-mono uppercase tracking-widest text-[var(--ink-muted)] border-l-2 pl-3 border-[var(--crisis)]">The Crisis (2026)</h4>
+             <p class="text-sm text-gray-300 leading-relaxed font-serif">{{ activeModalBlock()?.l2CrisisAudit }}</p>
+           </div>
+        </div>
+
+        <div class="mt-8 border-t border-[var(--line)] pt-8 flex flex-col gap-4">
+          <h4 class="text-xs font-mono uppercase tracking-widest text-[var(--accent)] border-l-2 pl-3 border-[var(--accent)]">Trajectory to FEEL Again</h4>
+          <p class="text-sm text-gray-300 leading-relaxed font-serif">{{ activeModalBlock()?.l2ToBePath }}</p>
+        </div>
+
+        @if (activeModalBlock()?.auditWarning) {
+          <div class="mt-8 bg-red-950/20 border border-red-900/30 p-6 rounded-xl flex flex-col gap-3">
+             <h4 class="text-red-400 font-mono text-sm uppercase flex items-center gap-2"><mat-icon class="text-[18px]">gavel</mat-icon> Specific Audit Finding</h4>
+             <p class="text-sm text-red-200/80">{{ activeModalBlock()?.auditWarning }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
